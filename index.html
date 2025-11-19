@@ -1,0 +1,1819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How Does AI Help Artists? | Kolaborasi Kreativitas Manusia & Teknologi</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Skip link untuk aksesibilitas */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 6px;
+            background: #000;
+            color: white;
+            padding: 8px;
+            z-index: 100;
+            text-decoration: none;
+            border-radius: 0 0 4px 4px;
+        }
+        
+        .skip-link:focus {
+            top: 0;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background-color: rgba(0, 0, 0, 0.95) !important;
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+        
+        /* WARNA BARU UNTUK "AI × Artists" - Gradien Warna-warni */
+        .navbar-brand-text {
+            background: linear-gradient(135deg, 
+                #FF6B6B 0%, 
+                #4ECDC4 25%, 
+                #45B7D1 50%, 
+                #96CEB4 75%, 
+                #FFEAA7 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .navbar-brand:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-link {
+            color: #ffffff !important;
+            margin: 0 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #ffffff;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .nav-link:hover {
+            color: #ffffff !important;
+        }
+        
+        /* Custom Wooden Toggle Button */
+        .wooden-toggler {
+            width: 50px;
+            height: 50px;
+            border: none;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            border-radius: 8px;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+        }
+        
+        .wooden-toggler:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .wooden-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.3);
+        }
+        
+        .wooden-toggler::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                transparent 0%, 
+                rgba(255, 255, 255, 0.1) 50%, 
+                transparent 100%);
+            border-radius: 8px;
+        }
+        
+        .wooden-toggler .paint-stroke {
+            width: 30px;
+            height: 4px;
+            border-radius: 2px;
+            transition: all 0.3s ease;
+            position: relative;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .wooden-toggler .paint-stroke:nth-child(1) {
+            background: linear-gradient(90deg, #FF6B6B, #FFEAA7);
+            transform-origin: center;
+        }
+        
+        .wooden-toggler .paint-stroke:nth-child(2) {
+            background: linear-gradient(90deg, #4ECDC4, #45B7D1);
+            transform-origin: center;
+        }
+        
+        .wooden-toggler .paint-stroke:nth-child(3) {
+            background: linear-gradient(90deg, #96CEB4, #FFD93D);
+            transform-origin: center;
+        }
+        
+        .wooden-toggler[aria-expanded="true"] .paint-stroke:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+            background: linear-gradient(90deg, #FF6B6B, #FF8E8E);
+        }
+        
+        .wooden-toggler[aria-expanded="true"] .paint-stroke:nth-child(2) {
+            opacity: 0;
+            transform: translateX(-10px);
+        }
+        
+        .wooden-toggler[aria-expanded="true"] .paint-stroke:nth-child(3) {
+            transform: rotate(-45deg) translate(8px, -8px);
+            background: linear-gradient(90deg, #96CEB4, #6BCF7F);
+        }
+        
+        .wooden-toggler .wood-grain {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 8px;
+            pointer-events: none;
+        }
+        
+        .wooden-toggler .wood-grain::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 20%;
+            width: 60%;
+            height: 2px;
+            background: rgba(139, 69, 19, 0.6);
+            transform: rotate(45deg);
+            border-radius: 1px;
+        }
+        
+        .wooden-toggler .wood-grain::after {
+            content: '';
+            position: absolute;
+            top: 30%;
+            left: 10%;
+            width: 70%;
+            height: 2px;
+            background: rgba(160, 82, 45, 0.5);
+            transform: rotate(-30deg);
+            border-radius: 1px;
+        }
+        
+        .wooden-toggler .paint-drip {
+            position: absolute;
+            width: 8px;
+            height: 12px;
+            border-radius: 4px 4px 0 0;
+            animation: paintDrip 2s ease-in-out infinite;
+        }
+        
+        .wooden-toggler .paint-drip:nth-child(4) {
+            bottom: -2px;
+            left: 10px;
+            background: linear-gradient(to bottom, #FF6B6B, #FF8E8E);
+            animation-delay: 0s;
+        }
+        
+        .wooden-toggler .paint-drip:nth-child(5) {
+            bottom: -2px;
+            right: 10px;
+            background: linear-gradient(to bottom, #4ECDC4, #45B7D1);
+            animation-delay: 0.5s;
+        }
+        
+        @keyframes paintDrip {
+            0%, 100% {
+                transform: translateY(0);
+                height: 12px;
+            }
+            50% {
+                transform: translateY(3px);
+                height: 15px;
+            }
+        }
+        
+        /* Hero Section dengan Background Picasso */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7) 0%, rgba(45, 45, 45, 0.6) 100%), 
+                        url('https://cdn.pixabay.com/photo/2017/08/07/09/50/wall-2602082_640.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: #ffffff;
+            padding: 150px 0 100px;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .hero-title {
+            font-size: 3.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 0%, #cccccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.4rem;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+            max-width: 600px;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #ffffff;
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            margin-bottom: 2rem;
+            font-weight: 500;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-custom {
+            background-color: #ffffff;
+            color: #000000;
+            padding: 14px 45px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid #ffffff;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-right: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .btn-custom:hover {
+            background-color: transparent;
+            color: #ffffff;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+        
+        .btn-outline-custom {
+            background-color: transparent;
+            color: #ffffff;
+            padding: 14px 45px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: 2px solid #ffffff;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .btn-outline-custom:hover {
+            background-color: #ffffff;
+            color: #000000;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 3rem;
+        }
+        
+        .stat-item {
+            text-align: left;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            background: linear-gradient(135deg, #ffffff 0%, #cccccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
+            transition: all 0.5s ease;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.05);
+        }
+        
+        .hero-image-container:hover {
+            transform: perspective(1000px) rotateY(0) rotateX(0);
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+        }
+        
+        .hero-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .hero-image-container:hover .hero-image {
+            transform: scale(1.05);
+        }
+        
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            align-items: center;
+            padding: 10px 15px;
+            font-size: 0.8rem;
+            animation: float 6s ease-in-out infinite;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 70%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #ffffff;
+            font-size: 1.5rem;
+            animation: bounce 2s infinite;
+            z-index: 2;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+        
+        /* Interactive Background Elements */
+        .interactive-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        /* Efek Partikel Digital yang Halus */
+        .digital-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: particleFloat 8s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        @keyframes particleFloat {
+            0%, 100% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-100px) translateX(20px);
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.8;
+            }
+        }
+        
+        /* Efek Gelombang Data AI */
+        .data-wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.1) 20%, 
+                rgba(255, 255, 255, 0.2) 50%, 
+                rgba(255, 255, 255, 0.1) 80%, 
+                transparent);
+            animation: waveFlow 6s ease-in-out infinite;
+            opacity: 0.3;
+            z-index: 1;
+        }
+        
+        @keyframes waveFlow {
+            0%, 100% {
+                transform: translateX(-100%);
+            }
+            50% {
+                transform: translateX(100%);
+            }
+        }
+        
+        /* Efek Brush Halus */
+        .gentle-brush {
+            position: absolute;
+            width: 80px;
+            height: 120px;
+            background: linear-gradient(45deg, 
+                rgba(255, 255, 255, 0.1), 
+                rgba(255, 255, 255, 0.05));
+            border-radius: 40px;
+            filter: blur(15px);
+            pointer-events: none;
+            animation: gentleSweep 4s ease-out forwards;
+            transform-origin: center;
+            z-index: 1;
+        }
+        
+        @keyframes gentleSweep {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            20% {
+                opacity: 0.3;
+            }
+            80% {
+                opacity: 0.1;
+            }
+            100% {
+                transform: scale(1) rotate(10deg);
+                opacity: 0;
+            }
+        }
+        
+        /* Section Styles */
+        .section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background-color: #000000;
+            transition: width 0.3s ease;
+        }
+        
+        .section-title:hover::after {
+            width: 100px;
+        }
+        
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #666666;
+            margin-bottom: 3rem;
+        }
+        
+        .bg-dark {
+            background-color: #1a1a1a;
+            color: #ffffff;
+        }
+        
+        .bg-dark .section-title::after {
+            background-color: #ffffff;
+        }
+        
+        .bg-dark .section-subtitle {
+            color: #cccccc;
+        }
+        
+        /* Google Custom Search Styles */
+        .search-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 80px 0;
+        }
+        
+        .search-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .search-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+        
+        .gcse-search {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Card Styles dengan animasi halus */
+        .card-custom {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            background-color: #ffffff;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            height: 100%;
+        }
+        
+        .card-custom:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-custom img {
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .card-custom:hover img {
+            transform: scale(1.05);
+        }
+        
+        .card-custom .card-body {
+            padding: 2rem;
+        }
+        
+        .card-custom .card-title {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* Case Study Styles */
+        .case-study {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .case-study::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.4), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+        
+        .case-study:hover::before {
+            left: 100%;
+        }
+        
+        .case-study:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .case-study-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #000000 0%, #3d3d3d 100%);
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .case-study:hover .case-study-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        .case-study h4 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #000000;
+        }
+        
+        .case-study p {
+            color: #555555;
+            margin-bottom: 1.5rem;
+        }
+        
+        .case-study-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: #777777;
+        }
+        
+        .case-study-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        /* Explanation Styles */
+        .explanation-box {
+            background-color: #ffffff;
+            border-radius: 15px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 2rem;
+            border-left: 5px solid #000000;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .explanation-box::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.02) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .explanation-box:hover::after {
+            opacity: 1;
+        }
+        
+        .explanation-box:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .explanation-box h4 {
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #000000;
+        }
+        
+        .explanation-box p {
+            color: #555555;
+            margin-bottom: 0;
+        }
+        
+        /* Door Button Styles */
+        .door-container {
+            text-align: center;
+            margin: 3rem 0;
+        }
+        
+        .door-btn {
+            position: relative;
+            width: 120px;
+            height: 200px;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            border: 8px solid #5D4037;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.5s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            display: inline-block;
+            overflow: hidden;
+        }
+        
+        .door-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .door-btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 15px;
+            width: 15px;
+            height: 15px;
+            background: #FFD700;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.7);
+            transition: all 0.3s ease;
+        }
+        
+        .door-btn:hover::before {
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.9);
+            transform: translateY(-50%) scale(1.2);
+        }
+        
+        .door-btn::after {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 50%;
+            width: 4px;
+            height: 60%;
+            background: #5D4037;
+            transform: translateX(-50%);
+        }
+        
+        .door-text {
+            margin-top: 20px;
+            font-weight: 600;
+            color: #5D4037;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .door-container:hover .door-text {
+            transform: translateY(-5px);
+        }
+        
+        /* Gallery Styles */
+        .gallery-section {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e0e0e0 100%);
+            padding: 80px 0;
+            display: none;
+        }
+        
+        .gallery-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+        
+        .art-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .art-frame {
+            background: #fff;
+            border: 15px solid #8B4513;
+            border-radius: 5px;
+            padding: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .art-frame::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 2px solid #D2691E;
+            border-radius: 8px;
+            z-index: -1;
+            transition: all 0.3s ease;
+        }
+        
+        .art-frame:hover::before {
+            border-width: 4px;
+            transform: scale(1.02);
+        }
+        
+        .art-frame:hover {
+            transform: translateY(-10px);
+        }
+        
+        .art-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .art-frame:hover .art-image {
+            transform: scale(1.05);
+        }
+        
+        .close-gallery {
+            display: block;
+            margin: 40px auto 0;
+            background: #8B4513;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-gallery:hover {
+            background: #A0522D;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        @media (max-width: 992px) {
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .hero-stats {
+                justify-content: center;
+                margin-top: 2rem;
+            }
+            
+            .hero-image-container {
+                transform: none;
+                margin-top: 3rem;
+            }
+            
+            .hero-section {
+                background-attachment: scroll;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .btn-custom, .btn-outline-custom {
+                padding: 12px 30px;
+                font-size: 0.9rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+                align-items: center;
+            }
+            
+            .stat-item {
+                text-align: center;
+            }
+            
+            .section {
+                padding: 70px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .door-btn {
+                width: 100px;
+                height: 170px;
+            }
+            
+            .art-gallery {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip link untuk aksesibilitas -->
+    <a href="#main-content" class="skip-link">Langsung ke konten utama</a>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="#home" aria-label="AI × Artists - Beranda">
+                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" class="me-2">
+                    <!-- Handle kuas -->
+                    <rect x="24" y="5" width="3" height="18" rx="1.5" fill="white" transform="rotate(45 24 5)"/>
+                    <rect x="22" y="7" width="2" height="16" rx="1" fill="#E0E0E0" transform="rotate(45 22 7)"/>
+                    
+                    <!-- Ferrule (bagian logam) -->
+                    <path d="M16 20L20 16L22 18L18 22L16 20Z" fill="#CCCCCC"/>
+                    <path d="M16.5 20.5L19.5 17.5L21 19L18 22L16.5 20.5Z" fill="white" opacity="0.3"/>
+                    
+                    <!-- Bulu kuas -->
+                    <path d="M18 22L16 24C15 25 14 26 13 27L11 29L10 28L12 26C13 25 14 24 15 23L17 21L18 22Z" fill="white"/>
+                    <path d="M17 21L15 23L13 25L11 27L12 28L14 26L16 24L18 22L17 21Z" fill="white" opacity="0.7"/>
+                    <path d="M16 20L14 22L12 24L10 26L11 27L13 25L15 23L17 21L16 20Z" fill="white" opacity="0.5"/>
+                    
+                    <!-- Detail bulu kuas -->
+                    <path d="M17.5 21.5L15 24" stroke="white" stroke-width="0.5" opacity="0.4"/>
+                    <path d="M16.5 20.5L14 23" stroke="white" stroke-width="0.5" opacity="0.4"/>
+                    <path d="M18.5 22.5L16 25" stroke="white" stroke-width="0.5" opacity="0.4"/>
+                    
+                    <!-- Tetesan cat -->
+                    <ellipse cx="9" cy="30" rx="1.5" ry="2" fill="white" opacity="0.8"/>
+                    <ellipse cx="12" cy="32" rx="1" ry="1.5" fill="white" opacity="0.6"/>
+                </svg>
+                <span class="navbar-brand-text">AI × Artists</span>
+            </a>
+            <button class="wooden-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <div class="paint-stroke"></div>
+                <div class="paint-stroke"></div>
+                <div class="paint-stroke"></div>
+                <div class="wood-grain"></div>
+                <div class="paint-drip"></div>
+                <div class="paint-drip"></div>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#penjelasan">Penjelasan</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#dasar-ai">AI & Seni</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#bagaimana-ai">Cara Kerja</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#studi-kasus">Studi Kasus</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#manfaat">Manfaat</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#search-engine">Pencarian</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section dengan Background Picasso -->
+    <section id="home" class="hero-section">
+        <!-- Interactive Background -->
+        <div class="interactive-bg" id="interactiveBg"></div>
+        
+        <div class="container">
+            <div class="row align-items-center hero-content">
+                <div class="col-lg-6">
+                    <div class="hero-badge fade-in">
+                        <i class="fas fa-rocket me-2"></i> Masa Depan Seni Telah Tiba
+                    </div>
+                    <h1 class="hero-title fade-in">How Does AI Help Artists?</h1>
+                    <p class="hero-subtitle fade-in">Menjelajahi bagaimana kecerdasan buatan memberdayakan seniman untuk mengatasi tantangan kreatif, memperluas kemampuan artistik, dan menciptakan karya seni yang lebih inovatif.</p>
+                    
+                    <div class="hero-buttons fade-in">
+                        <a href="#penjelasan" class="btn btn-custom">
+                            <i class="fas fa-compass me-1"></i> Jelajahi Sekarang
+                        </a>
+                        <a href="#studi-kasus" class="btn btn-outline-custom">
+                            <i class="fas fa-chart-line me-1"></i> Lihat Studi Kasus
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats fade-in">
+                        <div class="stat-item">
+                            <div class="stat-number">40%</div>
+                            <div class="stat-label">Peningkatan Produktivitas</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">3x</div>
+                            <div class="stat-label">Lebih Banyak Eksperimen</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">85%</div>
+                            <div class="stat-label">Seniman Merasa Terbantu</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image-container fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2015/08/28/11/37/painting-911804_640.jpg" alt="Contoh seni AI yang menunjukkan kolaborasi antara manusia dan mesin" class="hero-image">
+                        <div class="floating-elements">
+                            <div class="floating-element">
+                                <i class="fas fa-palette me-2"></i> Generative Art
+                            </div>
+                            <div class="floating-element">
+                                <i class="fas fa-brain me-2"></i> Neural Networks
+                            </div>
+                            <div class="floating-element">
+                                <i class="fas fa-robot me-2"></i> AI Collaboration
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Main content area dengan landmark untuk aksesibilitas -->
+    <main id="main-content">
+        
+        <!-- Penjelasan Singkat -->
+        <section id="penjelasan" class="section">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="section-title fade-in">Penjelasan Singkat: AI dalam Dunia Seni</h2>
+                        <p class="section-subtitle fade-in">Memahami bagaimana teknologi mengubah lanskap kreativitas</p>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-6 fade-in">
+                        <div class="explanation-box">
+                            <h4><i class="fas fa-lightbulb me-2"></i> Apa Itu Seni AI?</h4>
+                            <p>Seni AI adalah karya seni yang dibuat dengan bantuan algoritma kecerdasan buatan. AI tidak menggantikan seniman, tetapi berfungsi sebagai alat kolaboratif yang memperluas kemungkinan kreatif. Seniman memberikan input kreatif, dan AI membantu mewujudkan visi tersebut dengan cara yang inovatif.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 fade-in">
+                        <div class="explanation-box">
+                            <h4><i class="fas fa-cogs me-2"></i> Bagaimana AI Bekerja?</h4>
+                            <p>AI dalam seni menggunakan teknik seperti Generative Adversarial Networks (GANs) dan neural style transfer. Sistem ini belajar dari ribuan gambar untuk memahami pola, gaya, dan teknik artistik, kemudian menghasilkan konten baru berdasarkan pembelajaran tersebut.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-lg-4 fade-in">
+                        <div class="explanation-box">
+                            <h4><i class="fas fa-bolt me-2"></i> Kecepatan & Efisiensi</h4>
+                            <p>AI dapat menghasilkan puluhan variasi konsep dalam hitungan menit, memungkinkan seniman mengeksplorasi lebih banyak ide dalam waktu singkat.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 fade-in">
+                        <div class="explanation-box">
+                            <h4><i class="fas fa-expand-arrows-alt me-2"></i> Eksperimen Tanpa Batas</h4>
+                            <p>Dengan AI, seniman dapat dengan mudah mencoba gaya, warna, dan komposisi yang berbeda tanpa risiko menghabiskan waktu berjam-jam.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 fade-in">
+                        <div class="explanation-box">
+                            <h4><i class="fas fa-hands-helping me-2"></i> Kolaborasi Manusia-Mesin</h4>
+                            <p>AI sebagai asisten kreatif yang memahami preferensi seniman dan menyarankan improvisasi yang sesuai dengan gaya mereka.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Google Custom Search Section -->
+        <section id="search-engine" class="search-section">
+            <div class="search-container">
+                <div class="fade-in">
+                    <h2 class="search-title">Cari Informasi Tentang Seni & AI</h2>
+                    <p class="text-center mb-4">Temukan artikel, tutorial, dan inspirasi tentang seni digital, AI, dan teknologi kreatif</p>
+                    
+                    <!-- Google Custom Search Element -->
+                    <div class="gcse-search"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dasar AI & Seni Section -->
+        <section id="dasar-ai" class="section bg-dark">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="section-title fade-in">Dasar-Dasar AI dalam Seni</h2>
+                        <p class="section-subtitle fade-in">Memahami teknologi di balik revolusi kreatif ini</p>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-6 fade-in">
+                        <div class="explanation-box">
+                            <h4><i class="fas fa-brain me-2"></i> Neural Networks</h4>
+                            <p>Jaringan saraf tiruan adalah fondasi AI modern. Mereka meniru cara otak manusia bekerja, dengan lapisan-lapisan neuron yang saling terhubung untuk memproses informasi. Dalam seni, neural networks digunakan untuk mengenali pola, gaya, dan teknik artistik.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 fade-in">
+                        <div class="explanation-box">
+                            <h4><i class="fas fa-chess me-2"></i> Generative Adversarial Networks (GANs)</h4>
+                            <p>GANs terdiri dari dua jaringan saraf yang bersaing: generator yang membuat gambar, dan discriminator yang menilai apakah gambar itu asli atau buatan. Kompetisi ini menghasilkan gambar yang semakin realistis dan artistik seiring waktu.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-lg-6 fade-in">
+                        <div class="explanation-box">
+                            <h4><i class="fas fa-paint-roller me-2"></i> Neural Style Transfer</h4>
+                            <p>Teknik ini memungkinkan penerapan gaya dari satu gambar ke gambar lainnya. Misalnya, Anda bisa mengambil foto biasa dan menerapkan gaya lukisan Van Gogh atau Picasso dengan bantuan AI.</p>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 fade-in">
+                        <div class="explanation-box">
+                            <h4><i class="fas fa-language me-2"></i> Natural Language Processing (NLP)</h4>
+                            <p>NLP memungkinkan AI memahami perintah teks dan menghasilkan gambar berdasarkan deskripsi. Teknologi ini mendorong munculnya alat seperti DALL-E dan Midjourney yang bisa membuat gambar dari prompt teks.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagaimana AI Membantu Section -->
+        <section id="bagaimana-ai" class="section">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="section-title fade-in">Bagaimana AI Membantu Proses Kreatif</h2>
+                        <p class="section-subtitle fade-in">Langkah-langkah konkret bagaimana seniman memanfaatkan AI</p>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-10 mx-auto">
+                        <div class="explanation-box fade-in">
+                            <h4><i class="fas fa-lightbulb me-2"></i> Ideasi dan Konseptualisasi</h4>
+                            <p>AI membantu seniman menghasilkan ide-ide baru dengan menganalisis tren, gaya, dan konten yang sudah ada. Dengan memberikan prompt sederhana, seniman dapat melihat berbagai interpretasi visual dari konsep mereka sebelum memulai proses kreatif.</p>
+                        </div>
+                        
+                        <div class="explanation-box fade-in">
+                            <h4><i class="fas fa-palette me-2"></i> Eksplorasi Gaya dan Variasi</h4>
+                            <p>Dengan AI, seniman dapat dengan cepat mengeksplorasi berbagai gaya artistik, palet warna, dan komposisi tanpa harus menghabiskan waktu berjam-jam untuk setiap variasi. Ini memungkinkan eksperimen kreatif yang lebih luas dan mendalam.</p>
+                        </div>
+                        
+                        <div class="explanation-box fade-in">
+                            <h4><i class="fas fa-magic me-2"></i> Penyempurnaan dan Iterasi</h4>
+                            <p>AI dapat menganalisis karya seni dan memberikan saran untuk perbaikan berdasarkan prinsip-prinsip desain dan estetika. Ini membantu seniman mengidentifikasi area yang perlu ditingkatkan dan mengembangkan karya mereka lebih lanjut.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Door Button Section -->
+        <section class="section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="section-title fade-in">Galeri Seni AI</h2>
+                        <p class="section-subtitle fade-in">Jelajahi koleksi karya seni menakjubkan yang dibuat dengan kolaborasi manusia dan AI</p>
+                        
+                        <div class="door-container fade-in">
+                            <div class="door-btn" id="artGalleryDoor">
+                                <!-- Door handle is created with CSS pseudo-elements -->
+                            </div>
+                            <div class="door-text">Klik pintu untuk membuka galeri</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Gallery Section (Hidden by default) -->
+        <section class="gallery-section" id="artGallery">
+            <div class="gallery-container">
+                <h2 class="gallery-title">Galeri Seni AI</h2>
+                <div class="art-gallery">
+                    <!-- Frame 1 -->
+                    <div class="art-frame fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2023/11/25/02/09/ai-generated-8410929_640.jpg" alt="AI Generated Abstract" class="art-image">
+                    </div>
+                    
+                    <!-- Frame 2 -->
+                    <div class="art-frame fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2024/06/28/19/56/man-8860025_640.jpg" alt="Portrait of a Man" class="art-image">
+                    </div>
+                    
+                    <!-- Frame 3 -->
+                    <div class="art-frame fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2013/01/05/21/02/art-74050_640.jpg" alt="Abstract Art" class="art-image">
+                    </div>
+                    
+                    <!-- Frame 4 -->
+                    <div class="art-frame fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2015/12/12/10/05/vincent-van-gogh-1089315_1280.png" alt="Van Gogh Style" class="art-image">
+                    </div>
+                    
+                    <!-- Frame 5 -->
+                    <div class="art-frame fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2017/06/17/15/06/sculpture-2412475_640.jpg" alt="Sculpture Art" class="art-image">
+                    </div>
+                    
+                    <!-- Gambar baru 1 -->
+                    <div class="art-frame fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2017/07/03/20/17/colorful-2468874_640.jpg" alt="Colorful Abstract Art" class="art-image">
+                    </div>
+                    
+                    <!-- Gambar baru 2 -->
+                    <div class="art-frame fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2022/12/20/15/09/digital-lion-7668121_640.jpg" alt="Digital Lion AI Art" class="art-image">
+                    </div>
+                    
+                    <!-- Gambar baru 3 -->
+                    <div class="art-frame fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2023/01/20/14/56/ki-generated-7731890_640.jpg" alt="AI Generated Landscape" class="art-image">
+                    </div>
+                    
+                    <!-- Gambar baru 4 -->
+                    <div class="art-frame fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2024/04/28/21/13/ai-generated-8726341_640.png" alt="AI Generated Fantasy Art" class="art-image">
+                    </div>
+                    
+                    <!-- Gambar baru 5 -->
+                    <div class="art-frame fade-in">
+                        <img src="https://cdn.pixabay.com/photo/2024/09/10/19/04/ai-9037923_640.png" alt="AI Generated Modern Art" class="art-image">
+                    </div>
+                </div>
+                
+                <button class="close-gallery" id="closeGallery">Tutup Galeri</button>
+            </div>
+        </section>
+        
+        <!-- Studi Kasus Nyata -->
+        <section id="studi-kasus" class="section bg-dark">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="section-title fade-in">Studi Kasus Nyata</h2>
+                        <p class="section-subtitle fade-in">Contoh nyata bagaimana seniman profesional memanfaatkan AI dalam karya mereka</p>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-lg-6 fade-in">
+                        <div class="case-study">
+                            <div class="case-study-icon">
+                                <i class="fas fa-paint-brush"></i>
+                            </div>
+                            <h4>Refik Anadol - Seni Data dan AI</h4>
+                            <p><strong>Seniman:</strong> Refik Anadol, Media Artist dari Turki</p>
+                            <p><strong>Proyek:</strong> "Machine Hallucinations" - instalasi seni yang menggunakan AI untuk memproses jutaan gambar dan menciptakan visual yang hypnotic.</p>
+                            <p><strong>Teknologi AI:</strong> GANs (Generative Adversarial Networks) dan machine learning untuk menganalisis dataset besar gambar kota, alam, dan arsitektur.</p>
+                            <p><strong>Hasil:</strong> Karya dipamerkan di Museum of Modern Art (MoMA), Centre Pompidou, dan dijual sebagai NFT dengan harga mencapai $1.2 juta.</p>
+                            <div class="case-study-meta">
+                                <span><i class="fas fa-museum"></i> MoMA & Centre Pompidou</span>
+                                <span><i class="fas fa-dollar-sign"></i> NFT $1.2 juta</span>
+                                <span><i class="fas fa-brain"></i> GANs & Machine Learning</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 fade-in">
+                        <div class="case-study">
+                            <div class="case-study-icon">
+                                <i class="fas fa-film"></i>
+                            </div>
+                            <h4>Marvel Studios - Visual Effects dengan AI</h4>
+                            <p><strong>Studio:</strong> Marvel Studios</p>
+                            <p><strong>Proyek:</strong> "Doctor Strange in the Multiverse of Madness" - efek visual kompleks untuk adegan multiverse.</p>
+                            <p><strong>Teknologi AI:</strong> NVIDIA's GANs dan style transfer algorithms untuk menciptakan efek visual yang sebelumnya membutuhkan waktu render berminggu-minggu.</p>
+                            <p><strong>Hasil:</strong> Waktu produksi efek visual berkurang 60%, dengan kualitas yang lebih konsisten dan detail yang lebih kompleks.</p>
+                            <div class="case-study-meta">
+                                <span><i class="fas fa-clock"></i> Waktu -60%</span>
+                                <span><i class="fas fa-tachometer-alt"></i> Efisiensi +200%</span>
+                                <span><i class="fas fa-video"></i> Kualitas Premium</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row mt-4">
+                    <div class="col-lg-6 fade-in">
+                        <div class="case-study">
+                            <div class="case-study-icon">
+                                <i class="fas fa-music"></i>
+                            </div>
+                            <h4>Holly Herndon - Musik AI Kolaboratif</h4>
+                            <p><strong>Musisi:</strong> Holly Herndon, Komposer Eksperimental</p>
+                            <p><strong>Proyek:</strong> "PROTO" - album yang dibuat dengan bantuan AI bernama "Spawn" yang belajar dari suara manusia.</p>
+                            <p><strong>Teknologi AI:</strong> Neural networks yang dilatih dengan dataset vokal manusia, mampu menghasilkan melodi dan harmoni baru.</p>
+                            <p><strong>Hasil:</strong> Album mendapat pujian kritis, dinominasikan untuk penghargaan, dan membuka diskusi tentang masa depan kolaborasi manusia-AI dalam musik.</p>
+                            <div class="case-study-meta">
+                                <span><i class="fas fa-award"></i> Nominasi Penghargaan</span>
+                                <span><i class="fas fa-users"></i> Kolaborasi Inovatif</span>
+                                <span><i class="fas fa-brain"></i> Neural Networks</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-lg-6 fade-in">
+                        <div class="case-study">
+                            <div class="case-study-icon">
+                                <i class="fas fa-gamepad"></i>
+                            </div>
+                            <h4>Ubisoft - Game Development dengan AI</h4>
+                            <p><strong>Perusahaan:</strong> Ubisoft</p>
+                            <p><strong>Proyek:</strong> "Commit Assistant" - tool AI untuk membantu developer game mendeteksi bug lebih cepat.</p>
+                            <p><strong>Teknologi AI:</strong> Machine learning algorithms yang menganalisis kode dan memprediksi potensi bug berdasarkan pola historis.</p>
+                            <p><strong>Hasil:</strong> Deteksi bug 70% lebih cepat, penghematan waktu debugging hingga 20%, dan peningkatan kualitas game secara signifikan.</p>
+                            <div class="case-study-meta">
+                                <span><i class="fas fa-bug"></i> Deteksi Bug +70%</span>
+                                <span><i class="fas fa-clock"></i> Waktu -20%</span>
+                                <span><i class="fas fa-chart-line"></i> Kualitas +35%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Manfaat AI bagi Seniman -->
+        <section id="manfaat" class="section">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="section-title fade-in">Manfaat Utama AI bagi Seniman</h2>
+                        <p class="section-subtitle fade-in">Transformasi positif dalam proses kreatif berdasarkan bukti nyata</p>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 col-lg-3 fade-in">
+                        <div class="text-center mb-4">
+                            <div class="case-study-icon mx-auto">
+                                <i class="fas fa-bolt"></i>
+                            </div>
+                            <h5>Efisiensi Produksi</h5>
+                            <p>Berdasarkan data Ubisoft, AI mengurangi waktu debugging hingga 20% dan meningkatkan deteksi bug sebesar 70%.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 fade-in">
+                        <div class="text-center mb-4">
+                            <div class="case-study-icon mx-auto">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <h5>Inovasi Kreatif</h5>
+                            <p>Seperti Refik Anadol, seniman dapat mengeksplorasi bentuk seni baru yang sebelumnya tidak mungkin dibuat secara manual.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 fade-in">
+                        <div class="text-center mb-4">
+                            <div class="case-study-icon mx-auto">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h5>Nilai Ekonomi</h5>
+                            <p>Karya seni AI seperti NFT Refik Anadol mencapai nilai jual $1.2 juta, membuka pasar baru bagi seniman.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 fade-in">
+                        <div class="text-center mb-4">
+                            <div class="case-study-icon mx-auto">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h5>Akses Global</h5>
+                            <p>Platform AI memungkinkan kolaborasi lintas batas, seperti proyek Holly Herndon yang melibatkan AI dari berbagai negara.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+    </main>
+
+    <!-- Google Custom Search Script -->
+    <script async src="https://cse.google.com/cse.js?cx=e726bd4b7587c43c3"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scrolling dengan offset untuk navbar fixed
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                
+                if (targetId === '#') return;
+                
+                const target = document.querySelector(targetId);
+                if (target) {
+                    const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                    const targetPosition = target.offsetTop - navbarHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update URL tanpa reload halaman
+                    history.pushState(null, null, targetId);
+                    
+                    // Tutup navbar mobile jika terbuka
+                    const navbarToggler = document.querySelector('.wooden-toggler');
+                    const navbarCollapse = document.querySelector('.navbar-collapse');
+                    if (navbarCollapse && navbarCollapse.classList.contains('show')) {
+                        navbarToggler.click();
+                    }
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            } else {
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Initial animation trigger
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.hero-section .fade-in').forEach((el, index) => {
+                setTimeout(() => {
+                    el.classList.add('visible');
+                }, index * 200);
+            });
+        });
+
+        // Scroll indicator click
+        document.querySelector('.scroll-indicator').addEventListener('click', () => {
+            const penjelasanSection = document.querySelector('#penjelasan');
+            const navbarHeight = document.querySelector('.navbar').offsetHeight;
+            const targetPosition = penjelasanSection.offsetTop - navbarHeight;
+            
+            window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+            });
+        });
+
+        // Gallery Door Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const doorBtn = document.getElementById('artGalleryDoor');
+            const gallerySection = document.getElementById('artGallery');
+            const closeGalleryBtn = document.getElementById('closeGallery');
+            
+            if (doorBtn && gallerySection && closeGalleryBtn) {
+                // Open gallery when door is clicked
+                doorBtn.addEventListener('click', function() {
+                    // Add animation to door
+                    doorBtn.style.transform = 'rotateY(45deg)';
+                    doorBtn.style.transition = 'transform 1s ease';
+                    
+                    // Show gallery after a short delay
+                    setTimeout(() => {
+                        gallerySection.style.display = 'block';
+                        // Scroll to gallery
+                        const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                        const targetPosition = gallerySection.offsetTop - navbarHeight;
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }, 800);
+                });
+                
+                // Close gallery when close button is clicked
+                closeGalleryBtn.addEventListener('click', function() {
+                    gallerySection.style.display = 'none';
+                    // Reset door
+                    doorBtn.style.transform = 'scale(1.05)';
+                });
+                
+                // Add hover effect to door
+                doorBtn.addEventListener('mouseenter', function() {
+                    doorBtn.style.transform = 'scale(1.05)';
+                });
+                
+                doorBtn.addEventListener('mouseleave', function() {
+                    if (doorBtn.style.transform !== 'rotateY(45deg)') {
+                        doorBtn.style.transform = 'scale(1)';
+                    }
+                });
+            }
+        });
+
+        // Interactive Background Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const interactiveBg = document.getElementById('interactiveBg');
+            const heroSection = document.querySelector('.hero-section');
+            
+            if (interactiveBg && heroSection) {
+                // Create digital particles
+                function createDigitalParticle() {
+                    const particle = document.createElement("div");
+                    particle.classList.add("digital-particle");
+                    
+                    // Random position
+                    const x = Math.random() * window.innerWidth;
+                    const y = Math.random() * window.innerHeight;
+                    
+                    // Random size
+                    const size = 2 + Math.random() * 4;
+                    
+                    // Random animation delay
+                    const delay = Math.random() * 5;
+                    
+                    particle.style.left = x + "px";
+                    particle.style.top = y + "px";
+                    particle.style.width = size + "px";
+                    particle.style.height = size + "px";
+                    particle.style.animationDelay = delay + "s";
+                    
+                    interactiveBg.appendChild(particle);
+                    
+                    // Remove particle after animation completes
+                    setTimeout(() => {
+                        if (particle.parentNode) {
+                            particle.remove();
+                        }
+                    }, 8000);
+                    
+                    // Schedule next particle
+                    setTimeout(createDigitalParticle, 200 + Math.random() * 300);
+                }
+                
+                // Start digital particles
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(createDigitalParticle, i * 500);
+                }
+                
+                // Create data wave
+                function createDataWave() {
+                    const wave = document.createElement("div");
+                    wave.classList.add("data-wave");
+                    
+                    // Random height and opacity
+                    const height = 50 + Math.random() * 100;
+                    const opacity = 0.1 + Math.random() * 0.2;
+                    
+                    wave.style.height = height + "px";
+                    wave.style.opacity = opacity;
+                    wave.style.animationDuration = (4 + Math.random() * 4) + "s";
+                    
+                    interactiveBg.appendChild(wave);
+                    
+                    // Remove wave after animation completes
+                    setTimeout(() => {
+                        if (wave.parentNode) {
+                            wave.remove();
+                        }
+                    }, 6000);
+                    
+                    // Schedule next wave
+                    setTimeout(createDataWave, 3000 + Math.random() * 2000);
+                }
+                
+                // Start data waves
+                for (let i = 0; i < 3; i++) {
+                    setTimeout(createDataWave, i * 2000);
+                }
+                
+                // Create gentle brush effects on mouse move
+                let brushTimeout;
+                heroSection.addEventListener("mousemove", function(e) {
+                    clearTimeout(brushTimeout);
+                    brushTimeout = setTimeout(() => {
+                        createGentleBrush(e.pageX, e.pageY);
+                    }, 100);
+                });
+
+                function createGentleBrush(x, y) {
+                    let brush = document.createElement("div");
+                    brush.classList.add("gentle-brush");
+
+                    // Position at mouse with offset
+                    brush.style.left = (x - 40) + "px";
+                    brush.style.top = (y - 60) + "px";
+
+                    // Random size and rotation
+                    const width = 60 + Math.random() * 40;
+                    const height = 80 + Math.random() * 80;
+                    const rotation = Math.random() * 360;
+                    
+                    brush.style.width = width + "px";
+                    brush.style.height = height + "px";
+                    brush.style.transform = `rotate(${rotation}deg)`;
+                    brush.style.animationDuration = (3 + Math.random() * 2) + "s";
+
+                    interactiveBg.appendChild(brush);
+
+                    // Remove brush after animation completes
+                    setTimeout(() => { 
+                        if (brush.parentNode) {
+                            brush.remove(); 
+                        }
+                    }, 4000);
+                }
+            }
+        });
+
+        // Active nav link highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const navLinks = document.querySelectorAll('.nav-link');
+            
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                const navbarHeight = document.querySelector('.navbar').offsetHeight;
+                
+                if (scrollY >= (sectionTop - navbarHeight - 100)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
